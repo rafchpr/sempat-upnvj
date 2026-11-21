@@ -40,7 +40,7 @@ npm install
 cp .env.example .env
 php artisan key:generate
 
-# 4. Buat database MySQL bernama `sempat1234` (via phpMyAdmin atau terminal)
+# 4. Buat database MySQL bernama `db_sempat` (via phpMyAdmin atau terminal)
 #    Lalu sesuaikan DB_USERNAME & DB_PASSWORD di .env jika perlu.
 
 # 5. Jalankan migrasi & isi data awal (dummy UPNVJ)
