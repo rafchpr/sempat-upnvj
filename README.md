@@ -26,7 +26,7 @@ Jalankan langkah ini urut dari awal:
 
 1. Clone repo terus masuk ke foldernya:
    ```bash
-   git clone <URL_GITHUB_REPO>
+   git clone https://github.com/rafchpr/sempat-upnvj.git
    cd sempat-upnvj
    ```
 
