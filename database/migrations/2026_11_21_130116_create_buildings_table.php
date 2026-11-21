@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('buildings', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 20)->unique();
+            $table->string('name');
+            $table->string('campus_zone', 100)->default('Pondok Labu');
             $table->timestamps();
         });
     }

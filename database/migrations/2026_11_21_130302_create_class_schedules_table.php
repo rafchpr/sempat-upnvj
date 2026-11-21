@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('class_schedules', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('building_id')->constrained()->cascadeOnDelete();
+            $table->string('course_name')->nullable();
+            $table->date('schedule_date');
+            $table->time('start_time');
             $table->timestamps();
+
+            $table->index(['user_id', 'schedule_date']);
         });
     }
 

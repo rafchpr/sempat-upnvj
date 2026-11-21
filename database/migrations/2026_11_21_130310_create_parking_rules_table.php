@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('parking_rules', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('parking_area_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('building_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->string('vehicle_mode', 20)->default('motor');
+            $table->time('arrive_before_time');
+            $table->string('recommendation_text');
+            $table->unsignedSmallInteger('priority')->default(1);
             $table->timestamps();
         });
     }

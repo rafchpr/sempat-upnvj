@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('building_parking_distances', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('parking_area_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('building_id')->constrained()->cascadeOnDelete();
+            $table->unsignedSmallInteger('walking_minutes');
+            $table->unsignedSmallInteger('distance_meters')->nullable();
             $table->timestamps();
+
+            $table->unique(['parking_area_id', 'building_id'], 'bpd_parking_building_unique');
         });
     }
 

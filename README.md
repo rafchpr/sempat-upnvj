@@ -1,58 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SEMPAT — Prediksi Macet & Waktu Berangkat ke UPNVJ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> *"Sempat sarapan, sempat parkir, tepat waktu masuk kelas"*
 
-## About Laravel
+**SEMPAT** adalah aplikasi web berbasis **Laravel 13 + MySQL + Tailwind CSS v4 + Chart.js + Alpine.js** yang membantu mahasiswa UPNVJ menentukan jam berangkat ideal dan pilihan area parkir terbaik berdasarkan jadwal kuliah, kawasan asal, moda kendaraan (`motor`/`mobil`), dan tren kemacetan per jam.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Pembagian Tugas & Branch GitHub
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Branch | Fitur / Cakupan | Anggota Tim | Folder Utama |
+| :--- | :--- | :--- | :--- |
+| `main` | Branch utama siap demo (hanya merge via PR) | Rafael Christian Pramuditya | Seluruh repo |
+| `dev` | Branch integrasi tim sebelum merge ke `main` | Rafael Christian Pramuditya | Seluruh repo |
+| `feat/auth-and-layout` | UI Layout utama, Navbar, Login & Register | Shabrina Hikmah Shafiyyah | `resources/views/layouts/`, `resources/views/auth/`, `app/Http/Controllers/Auth/` |
+| `feat/1-class-schedule` | Fitur 1: Input / Edit / Hapus Jadwal Kuliah | Shabrina (UI) + Ahmad Nafis (CRUD) | `resources/views/schedules/`, `app/Http/Controllers/ClassScheduleController.php` |
+| `feat/2-travel-profile` | Fitur 2: Form & Update Profil Perjalanan | Shabrina (UI) + Ahmad Nafis (CRUD) | `resources/views/profile/`, `app/Http/Controllers/TravelProfileController.php` |
+| `feat/3-departure-recommendation` | Fitur 3: Mesin Rekomendasi Jam Berangkat & Kartu Hasil | Ardaffa (Logic) + Edwardus (UI) | `app/Services/DepartureRecommendationService.php`, `resources/views/dashboard/` |
+| `feat/4-traffic-chart` | Fitur 4: Endpoint & Grafik Prediksi Macet (Chart.js) | Ahmad Nafis (API) + Edwardus (Chart) | `app/Http/Controllers/TrafficChartController.php`, `resources/views/traffic/` |
+| `feat/5-parking-info` | Fitur 5: Endpoint & Katalog Info Parkir | Ahmad Nafis (API) + Edwardus (UI) | `app/Http/Controllers/ParkingCatalogController.php`, `resources/views/parking/` |
+| `feat/6-parking-advice` | Fitur 6: Aturan Saran Waktu Parkir & Kartu Hasil | Ardaffa (Rules) + Edwardus (UI) | `app/Services/ParkingRecommendationService.php`, `resources/views/dashboard/` |
+| `data/survey-seeders` | Data kuesioner waktu tempuh & survei parkir UPNVJ | Yohanes Steven Hasiolan + Rafael | `database/seeders/` |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Panduan Setup Pertama Kali (Untuk Anggota Tim)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan sudah menginstal **PHP 8.3+**, **Composer**, **Node.js**, **MySQL** (XAMPP / Laragon / Herd), dan **Git**.
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repository
+git clone <URL_GITHUB_REPO>
+cd <nama-folder-repo>
 
-php artisan boost:install
+# 2. Install dependency PHP & JavaScript
+composer install
+npm install
+
+# 3. Salin file konfigurasi environment & buat APP_KEY
+cp .env.example .env
+php artisan key:generate
+
+# 4. Buat database MySQL bernama `sempat1234` (via phpMyAdmin atau terminal)
+#    Lalu sesuaikan DB_USERNAME & DB_PASSWORD di .env jika perlu.
+
+# 5. Jalankan migrasi & isi data awal (dummy UPNVJ)
+php artisan migrate:fresh --seed
+
+# 6. Jalankan server pengembangan (Laravel + Vite)
+composer run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000` di browser.
 
-## Contributing
+### Akun Demo (Dari `DatabaseSeeder`)
+- **Email:** `mahasiswa@upnvj.ac.id`
+- **Password:** `password`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Alur Kerja Git Harian
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Pindah ke branch fitur masing-masing:
+   ```bash
+   git checkout feat/1-class-schedule
+   ```
+2. Tarik update terbaru sebelum mulai ngoding:
+   ```bash
+   git pull origin feat/1-class-schedule
+   ```
+3. Simpan perubahan dan push ke GitHub:
+   ```bash
+   git add .
+   git commit -m "Deskripsi singkat perubahan"
+   git push origin feat/1-class-schedule
+   ```
+4. Buka **Pull Request** di GitHub dengan target ke branch `dev` agar direview oleh Project Leader.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **Penting:** Jangan pernah commit `.env`, `vendor/`, atau `node_modules/` (sudah otomatis diabaikan di `.gitignore`).

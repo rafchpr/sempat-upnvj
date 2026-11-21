@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('travel_profiles', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
+            $table->foreignId('origin_area_id')->constrained()->cascadeOnDelete();
+            $table->string('vehicle_mode', 20)->default('motor');
+            $table->unsignedSmallInteger('buffer_minutes')->default(15);
             $table->timestamps();
         });
     }

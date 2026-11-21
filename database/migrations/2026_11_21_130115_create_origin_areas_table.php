@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('origin_areas', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->decimal('distance_km', 5, 2)->default(0);
             $table->timestamps();
         });
     }
