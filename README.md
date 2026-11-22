@@ -19,7 +19,7 @@ Pastikan di laptop kalian udah ada:
 - PHP 8.3 atau lebih baru
 - Composer
 - Node.js dan npm
-- MySQL (bebas mau pakai Laragon, XAMPP, atau Herd)
+- MySQL (XAMPP)
 - Git
 
 ## Cara setup di laptop masing-masing
