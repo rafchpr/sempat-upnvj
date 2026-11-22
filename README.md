@@ -2,7 +2,9 @@
 
 Web buat bantu mahasiswa UPNVJ nentuin jam berangkat ideal ke kampus sama milih parkiran, berdasarkan jadwal kuliah, daerah asal, kendaraan (`motor` atau `mobil`), dan jam rawan macet.
 
-Stack yang dipakai di project ini: Laravel 13, MySQL, Tailwind CSS v4, Chart.js, sama Alpine.js.
+Akses website ini khusus buat akun Google UPNVJ (`@mahasiswa.upnvj.ac.id` dan `@upnvj.ac.id`) pakai Login Google (Laravel Socialite).
+
+Stack yang dipakai di project ini: Laravel 13, MySQL, Tailwind CSS v4, Chart.js, Alpine.js, sama Laravel Socialite (Google OAuth).
 
 ## Yang udah disiapin di repo
 
@@ -53,18 +55,25 @@ Jalankan langkah ini urut dari awal:
 
 5. Nyalain MySQL XAMPP, terus bikin database baru namanya `db_sempat` lewat phpMyAdmin. Kalau MySQL di laptop kalian pakai password atau username selain `root`, sesuaikan dulu `DB_USERNAME` dan `DB_PASSWORD` di file `.env`.
 
-6. Jalanin migrasi dan isi data awal (dummy UPNVJ):
+6. (INI DI SKIP DULU AJA GPP KARENA GW BLM BUAT) Minta `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` ke Rafael (lewat grup chat tim, nggak ditaruh di GitHub), terus masukin ke file `.env` kalian buat fitur Login Google UPNVJ:
+   ```env
+   GOOGLE_CLIENT_ID=isi_dari_rafael
+   GOOGLE_CLIENT_SECRET=isi_dari_rafael
+   GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+   ```
+
+7. Jalanin migrasi dan isi data awal (dummy UPNVJ):
    ```bash
    php artisan migrate:fresh --seed
    ```
 
-7. Cek apakah setup database udah aman (opsional, tapi disarankan):
+8. Cek apakah setup database udah aman (opsional, tapi disarankan):
    ```bash
    php artisan test
    ```
    Kalau semuanya hijau/passed, berarti aman.
 
-8. Buat jalanin projectnya:
+9. Buat jalanin projectnya:
    ```bash
    composer run dev
    ```
@@ -74,13 +83,12 @@ Jalankan langkah ini urut dari awal:
 
    Buat ngestop tinggal CTRL+C di terminal.
 
-9. Buka `http://localhost:8000` di browser.
+10. Buka `http://localhost:8000` di browser (pakai `localhost:8000`, bukan `127.0.0.1:8000`, biar callback Login Google cocok).
 
-### Akun demo buat ngetes
+### Login dan data akun demo
 
-Udah otomatis kebikin pas jalanin `--seed`:
-- Email: `mahasiswa@upnvj.ac.id`
-- Password: `password`
+- Untuk masuk ke aplikasi, klik tombol Login Google lalu pilih akun Google UPNVJ (`@mahasiswa.upnvj.ac.id` atau `@upnvj.ac.id`). Akun Gmail pribadi (`@gmail.com`) otomatis ditolak.
+- Di seeder juga tetap ada 1 akun dummy (`mahasiswa@upnvj.ac.id` / password `password`) buat data awal dan testing otomatis (`php artisan test`).
 
 ## Cara kerja Git harian
 
@@ -118,3 +126,4 @@ Jangan pernah push langsung ke `main` atau `dev`, dan jangan commit file `.env`,
 - **`Vite manifest not found` atau CSS nggak keload**: pastiin udah jalanin `npm install`, lalu `npm run dev` (atau `composer run dev`) lagi aktif di terminal.
 - **`No application encryption key has been specified`**: jalanin `php artisan key:generate`.
 - **Error tabel/kolom nggak ketemu habis `git pull`**: jalanin ulang `php artisan migrate:fresh --seed`.
+- **Error `redirect_uri_mismatch` atau ditolak pas Login Google**: pastiin buka webnya di `http://localhost:8000` (bukan `127.0.0.1:8000`), cek `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`, lalu pastiin akun yang dipilih beneran akun Google UPNVJ (`@mahasiswa.upnvj.ac.id` atau `@upnvj.ac.id`).
