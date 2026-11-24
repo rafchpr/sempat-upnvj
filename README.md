@@ -55,7 +55,7 @@ Jalankan langkah ini urut dari awal:
 
 5. Nyalain MySQL XAMPP, terus bikin database baru namanya `db_sempat` lewat phpMyAdmin. Kalau MySQL di laptop kalian pakai password atau username selain `root`, sesuaikan dulu `DB_USERNAME` dan `DB_PASSWORD` di file `.env`.
 
-6. (INI DI SKIP DULU AJA GPP KARENA GW BLM BUAT) Minta `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` ke Rafael (lewat grup chat tim, nggak ditaruh di GitHub), terus masukin ke file `.env` kalian buat fitur Login Google UPNVJ:
+6. Minta `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` ke Rafael (lewat grup chat tim, nggak ditaruh di GitHub), terus masukin ke file `.env` kalian buat fitur Login Google UPNVJ:
    ```env
    GOOGLE_CLIENT_ID=isi_dari_rafael
    GOOGLE_CLIENT_SECRET=isi_dari_rafael
