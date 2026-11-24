@@ -17,7 +17,15 @@ Route::post('/logout', [GoogleAuthController::class, 'logout'])->middleware('aut
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('layouts.app'))->name('dashboard');
     Route::get('/schedules', fn () => redirect()->route('dashboard'))->name('schedules.index');
-    Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
+
+   // Placeholder Fitur 2 (UI Testing — nanti diganti TravelProfileController BE Ridho)
+    Route::get('/profile/travel', function () {
+        $profile = auth()->user()->travelProfile;
+        $originAreas = \App\Models\OriginArea::orderBy('name')->get();
+        return view('profile.edit', compact('profile', 'originAreas'));
+    })->name('travel-profile.edit');
+    Route::put('/profile/travel', fn () => back()->with('status', 'Simulasi UI: Profil perjalanan berhasil disimpan.'))->name('travel-profile.update');
+    
     Route::get('/traffic', fn () => redirect()->route('dashboard'))->name('traffic.index');
     Route::get('/parking', fn () => redirect()->route('dashboard'))->name('parking.index');
 });
