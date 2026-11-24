@@ -21,7 +21,17 @@ Route::post('/logout', [GoogleAuthController::class, 'logout'])->middleware('aut
 // Placeholder Routes sementara (agar link floating navbar tidak error sebelum fitur lain di-merge)
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('layouts.app'))->name('dashboard');
-    Route::get('/schedules', fn () => redirect()->route('dashboard'))->name('schedules.index');
+
+    // Placeholder Fitur 1 (UI Testing — nanti diganti ClassScheduleController oleh BE Ridho)
+    Route::get('/schedules', function () {
+        $buildings = \App\Models\Building::orderBy('code')->get();
+        $schedules = auth()->user()->classSchedules()->with('building')->orderBy('schedule_date')->orderBy('start_time')->get();
+        return view('schedules.index', compact('buildings', 'schedules'));
+    })->name('schedules.index');
+    Route::post('/schedules', fn () => back()->with('status', 'Simulasi UI: Form tambah jadwal berhasil dikirim.'))->name('schedules.store');
+    Route::put('/schedules/{schedule}', fn () => back()->with('status', 'Simulasi UI: Form edit jadwal berhasil dikirim.'))->name('schedules.update');
+    Route::delete('/schedules/{schedule}', fn () => back()->with('status', 'Simulasi UI: Jadwal berhasil dihapus.'))->name('schedules.destroy');
+
     Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
     Route::get('/traffic', fn () => redirect()->route('dashboard'))->name('traffic.index');
     Route::get('/parking', fn () => redirect()->route('dashboard'))->name('parking.index');
