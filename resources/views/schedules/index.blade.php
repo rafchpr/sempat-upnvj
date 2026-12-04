@@ -33,6 +33,16 @@
 
     {{-- Top Section: Add Schedule Parchment Form Card --}}
     <section class="bg-sand border-2 border-sand-border border-b-4 rounded-xl p-6">
+        @if ($errors->any())
+            <div class="mb-5 p-4 rounded-lg bg-red-700/10 border-2 border-red-700/40 text-red-800 text-sm">
+                <p class="font-bold mb-1">Gagal menyimpan jadwal. Periksa kembali isian berikut:</p>
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <div class="flex items-center gap-2.5 mb-5">
             <span class="w-8 h-8 rounded-md bg-forest text-gold flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg" aria-hidden="true">add_task</span>
@@ -51,6 +61,9 @@
                        value="{{ old('schedule_date', now()->format('Y-m-d')) }}"
                        required
                        class="w-full px-3.5 py-2.5 rounded-md bg-cream text-ink border-2 border-sand-border focus:border-forest focus:outline-none text-sm tabular-nums">
+                @error('schedule_date')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </label>
 
             {{-- Jam Mulai --}}
@@ -61,6 +74,9 @@
                        value="{{ old('start_time', '08:00') }}"
                        required
                        class="w-full px-3.5 py-2.5 rounded-md bg-cream text-ink border-2 border-sand-border focus:border-forest focus:outline-none text-sm tabular-nums">
+                @error('start_time')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </label>
 
             {{-- Gedung Tujuan --}}
@@ -76,6 +92,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('building_id')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </label>
 
             {{-- Mata Kuliah (Opsional) --}}
@@ -86,6 +105,9 @@
                        value="{{ old('course_name') }}"
                        placeholder="Contoh: Basis Data"
                        class="w-full px-3.5 py-2.5 rounded-md bg-cream text-ink border-2 border-sand-border focus:border-forest focus:outline-none text-sm placeholder:text-ink/45">
+                @error('course_name')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </label>
 
             {{-- Submit Button --}}
