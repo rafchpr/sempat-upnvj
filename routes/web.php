@@ -8,9 +8,14 @@ Route::get('/', function () {
 });
 
 // Auth Routes (Shabrina)
-Route::get('/login', [GoogleAuthController::class, 'showLogin'])->name('login');
-Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
-Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [GoogleAuthController::class, 'showLogin'])->name('login');
+    Route::get('/login/email', [GoogleAuthController::class, 'showEmailLogin'])->name('login.email');
+    Route::post('/login', [GoogleAuthController::class, 'loginWithEmail'])->name('login.attempt');
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+});
+
 Route::post('/logout', [GoogleAuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Placeholder Routes sementara (agar link floating navbar tidak error sebelum fitur lain di-merge)
