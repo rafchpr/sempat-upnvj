@@ -25,6 +25,19 @@
 
     {{-- Centered Main Parchment Card --}}
     <section class="bg-sand border-2 border-forest border-b-4 rounded-xl p-6 md:p-8">
+
+        {{-- Global Validation Error Alert --}}
+        @if ($errors->any())
+            <div class="mb-6 p-4 rounded-lg bg-red-700/10 border-2 border-red-700/40 text-red-800 text-sm">
+                <p class="font-bold mb-1">Gagal menyimpan profil perjalanan. Periksa kembali isian berikut:</p>
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="{{ route('travel-profile.update') }}" method="POST" class="flex flex-col gap-6">
             @csrf
             @method('PUT')
@@ -45,6 +58,9 @@
                         </option>
                     @endforeach
                 </select>
+                @error('origin_area_id')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
                 <span class="text-xs md:text-sm text-ink/75">
                     Menentukan estimasi durasi tempuh berdasarkan pola kemacetan kawasan asalmu.
                 </span>
@@ -116,6 +132,9 @@
                     </label>
 
                 </div>
+                @error('vehicle_mode')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </div>
 
             {{-- Margin Waktu (Buffer Minutes) --}}
@@ -136,6 +155,9 @@
                         menit sebelum kuliah dimulai (rentang 5–60 menit)
                     </span>
                 </div>
+                @error('buffer_minutes')
+                    <span class="text-xs font-semibold text-red-700">{{ $message }}</span>
+                @enderror
             </label>
 
             {{-- Submit Button --}}
