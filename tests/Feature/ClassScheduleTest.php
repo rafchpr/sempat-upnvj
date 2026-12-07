@@ -14,7 +14,10 @@ class ClassScheduleTest extends TestCase
 
     private function building(): Building
     {
-        return Building::create(['code' => 'FIK', 'name' => 'Fakultas Ilmu Komputer']);
+        return Building::firstOrCreate(
+        ['code' => 'FIK'],
+        ['name' => 'Fakultas Ilmu Komputer']
+        );
     }
 
     private function schedule(User $user, string $course): ClassSchedule
