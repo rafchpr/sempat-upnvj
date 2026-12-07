@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\ClassScheduleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
