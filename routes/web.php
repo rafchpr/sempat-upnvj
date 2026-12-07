@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\ParkingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,5 +25,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/schedules', fn () => redirect()->route('dashboard'))->name('schedules.index');
     Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
     Route::get('/traffic', fn () => redirect()->route('dashboard'))->name('traffic.index');
-    Route::get('/parking', fn () => redirect()->route('dashboard'))->name('parking.index');
+    Route::get('/parking', [ParkingController::class, 'index'])->name('parking.index');
+    Route::get('/parking/data', [ParkingController::class, 'data'])->name('parking.data');
 });
