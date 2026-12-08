@@ -29,6 +29,8 @@ class DatabaseFoundationTest extends TestCase
         $this->assertSame(30, BuildingParkingDistance::query()->count());
         $this->assertSame(8 * 2 * 6 * 14, TrafficPattern::query()->count());
         $this->assertSame(8, ParkingRule::query()->count());
+        $this->assertSame(7, TravelProfile::query()->count());
+        $this->assertSame(54, ClassSchedule::query()->count());
 
         $user = User::query()->where('email', 'mahasiswa@upnvj.ac.id')->first();
         $this->assertNotNull($user);
@@ -37,8 +39,11 @@ class DatabaseFoundationTest extends TestCase
         $this->assertSame('motor', $user->travelProfile->vehicle_mode);
         $this->assertSame(15, $user->travelProfile->buffer_minutes);
 
-        $this->assertSame(2, $user->classSchedules()->count());
-        $firstSchedule = $user->classSchedules()->orderBy('start_time')->first();
+        $this->assertSame(30, $user->classSchedules()->count());
+        $firstSchedule = $user->classSchedules()
+            ->orderBy('schedule_date')
+            ->orderBy('start_time')
+            ->first();
         $this->assertInstanceOf(ClassSchedule::class, $firstSchedule);
         $this->assertSame('FIK', $firstSchedule->building->code);
 
@@ -61,6 +66,8 @@ class DatabaseFoundationTest extends TestCase
         $this->assertSame(30, BuildingParkingDistance::query()->count());
         $this->assertSame(8 * 2 * 6 * 14, TrafficPattern::query()->count());
         $this->assertSame(8, ParkingRule::query()->count());
+        $this->assertSame(7, TravelProfile::query()->count());
+        $this->assertSame(54, ClassSchedule::query()->count());
         $this->assertSame(1, User::query()->where('email', 'mahasiswa@upnvj.ac.id')->count());
     }
 }
