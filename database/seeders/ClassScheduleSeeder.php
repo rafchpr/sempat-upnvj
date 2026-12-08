@@ -122,16 +122,12 @@ class ClassScheduleSeeder extends Seeder
 
                 $scheduleDate = $baseMonday->copy()->addDays(($week * 7) + $dayOffset)->toDateString();
 
-                ClassSchedule::query()->updateOrCreate(
-                    [
-                        'user_id' => $demoUser->id,
-                        'schedule_date' => $scheduleDate,
-                        'start_time' => $startTime,
-                    ],
-                    [
-                        'building_id' => $buildingId,
-                        'course_name' => $courseName,
-                    ]
+                $this->upsertSchedule(
+                    $demoUser->id,
+                    $scheduleDate,
+                    $startTime,
+                    $buildingId,
+                    $courseName
                 );
             }
         }
@@ -178,17 +174,44 @@ class ClassScheduleSeeder extends Seeder
 
             $scheduleDate = $baseMonday->copy()->addDays($dayOffset)->toDateString();
 
-            ClassSchedule::query()->updateOrCreate(
-                [
-                    'user_id' => $user->id,
-                    'schedule_date' => $scheduleDate,
-                    'start_time' => $startTime,
-                ],
-                [
-                    'building_id' => $buildingId,
-                    'course_name' => $courseName,
-                ]
+            $this->upsertSchedule(
+                $user->id,
+                $scheduleDate,
+                $startTime,
+                $buildingId,
+                $courseName
             );
         }
+    }
+
+    private function upsertSchedule(
+        int $userId,
+        string $scheduleDate,
+        string $startTime,
+        int $buildingId,
+        string $courseName
+    ): void {
+        $existing = ClassSchedule::query()
+            ->where('user_id', $userId)
+            ->whereDate('schedule_date', $scheduleDate)
+            ->where('start_time', $startTime)
+            ->first();
+
+        if ($existing !== null) {
+            $existing->update([
+                'building_id' => $buildingId,
+                'course_name' => $courseName,
+            ]);
+
+            return;
+        }
+
+        ClassSchedule::query()->create([
+            'user_id' => $userId,
+            'schedule_date' => $scheduleDate,
+            'start_time' => $startTime,
+            'building_id' => $buildingId,
+            'course_name' => $courseName,
+        ]);
     }
 }
