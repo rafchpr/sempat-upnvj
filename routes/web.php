@@ -18,13 +18,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('layouts.app'))->name('dashboard');
     Route::get('/schedules', fn () => redirect()->route('dashboard'))->name('schedules.index');
 
-   // Placeholder Fitur 2 (UI Testing — nanti diganti TravelProfileController BE Ridho)
-    Route::get('/profile/travel', function () {
-        $profile = auth()->user()->travelProfile;
-        $originAreas = \App\Models\OriginArea::orderBy('name')->get();
-        return view('profile.edit', compact('profile', 'originAreas'));
-    })->name('travel-profile.edit');
-    Route::put('/profile/travel', fn () => back()->with('status', 'Simulasi UI: Profil perjalanan berhasil disimpan.'))->name('travel-profile.update');
+    // Fitur 1 (Ridho)
+    Route::resource('schedules', ClassScheduleController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
+    Route::get('/traffic', [TrafficController::class, 'index'])->name('traffic.index');
+    Route::get('/traffic/data', [TrafficController::class, 'data'])->name('traffic.data');
+    Route::get('/parking', [ParkingController::class, 'index'])->name('parking.index');
+    Route::get('/parking/data', [ParkingController::class, 'data'])->name('parking.data');
     
     Route::get('/traffic', fn () => redirect()->route('dashboard'))->name('traffic.index');
     Route::get('/parking', fn () => redirect()->route('dashboard'))->name('parking.index');
