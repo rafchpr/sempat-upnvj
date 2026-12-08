@@ -15,8 +15,6 @@ Route::post('/logout', [GoogleAuthController::class, 'logout'])->middleware('aut
 
 // Placeholder Routes sementara (agar link floating navbar tidak error sebelum fitur lain di-merge)
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => view('layouts.app'))->name('dashboard');
-    Route::get('/schedules', fn () => redirect()->route('dashboard'))->name('schedules.index');
 
     // Fitur 1 (Ridho)
     Route::resource('schedules', ClassScheduleController::class)
