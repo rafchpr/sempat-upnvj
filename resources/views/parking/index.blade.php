@@ -149,9 +149,19 @@
                             <h2 class="font-display text-2xl font-bold text-forest" x-text="area.name"></h2>
                         </div>
 
-                        <div class="shrink-0 text-right">
-                            <span class="inline-block px-3 py-1 rounded-lg bg-gold text-ink font-mono text-sm font-bold tabular-nums border border-forest"
-                                  x-text="formatRupiah(area.tariff_idr)"></span>
+                        <div class="shrink-0 text-right flex flex-col items-end">
+                            <template x-if="hasDualTariff(area)">
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-gold text-ink font-mono text-xs font-bold tabular-nums border border-forest"
+                                          x-text="'Motor: ' + formatRupiah(area.tariff_idr)"></span>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-forest text-gold font-mono text-xs font-bold tabular-nums border border-forest"
+                                          x-text="'Mobil: ' + formatRupiah(area.car_tariff_idr)"></span>
+                                </div>
+                            </template>
+                            <template x-if="!hasDualTariff(area)">
+                                <span class="inline-block px-3 py-1 rounded-lg bg-gold text-ink font-mono text-sm font-bold tabular-nums border border-forest"
+                                      x-text="formatRupiah(area.tariff_idr)"></span>
+                            </template>
                             <p class="text-[11px] text-ink/70 mt-1">per kunjungan</p>
                         </div>
                     </div>
@@ -257,7 +267,17 @@
                                     <span x-text="area.supports_motor && area.supports_car ? 'Motor & Mobil' : (area.supports_motor ? 'Khusus Motor' : 'Khusus Mobil')"></span>
                                 </p>
                             </td>
-                            <td class="px-4 py-3 font-mono font-bold text-ink tabular-nums" x-text="formatRupiah(area.tariff_idr)"></td>
+                            <td class="px-4 py-3 font-mono font-bold text-ink tabular-nums">
+                                <template x-if="hasDualTariff(area)">
+                                    <div class="flex flex-col gap-0.5 text-xs whitespace-nowrap">
+                                        <span x-text="'Motor: ' + formatRupiah(area.tariff_idr)"></span>
+                                        <span x-text="'Mobil: ' + formatRupiah(area.car_tariff_idr)"></span>
+                                    </div>
+                                </template>
+                                <template x-if="!hasDualTariff(area)">
+                                    <span x-text="formatRupiah(area.tariff_idr)"></span>
+                                </template>
+                            </td>
                             <td class="px-4 py-3 font-mono font-bold text-terracotta tabular-nums"
                                 x-text="area.typical_full_time ? area.typical_full_time + ' WIB' : '-'"></td>
                             @foreach ($buildings as $building)
@@ -322,11 +342,33 @@
                         const distA = a.distances[bId] ? a.distances[bId].walking_minutes : 999;
                         const distB = b.distances[bId] ? b.distances[bId].walking_minutes : 999;
                         if (distA !== distB) return distA - distB;
-                        return a.tariff_idr - b.tariff_idr;
+                        return this.effectiveTariff(a) - this.effectiveTariff(b);
+                    });
+                } else {
+                    list = [...list].sort((a, b) => {
+                        const diff = this.effectiveTariff(a) - this.effectiveTariff(b);
+                        if (diff !== 0) return diff;
+                        return a.name.localeCompare(b.name);
                     });
                 }
 
                 return list;
+            },
+
+            hasDualTariff(area) {
+                return Boolean(
+                    area.supports_motor
+                    && area.supports_car
+                    && area.car_tariff_idr !== null
+                    && area.car_tariff_idr !== area.tariff_idr
+                );
+            },
+
+            effectiveTariff(area) {
+                if (this.vehicleFilter === 'mobil' && area.car_tariff_idr !== null) {
+                    return area.car_tariff_idr;
+                }
+                return area.tariff_idr;
             },
 
             formatRupiah(amount) {

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'name',
     'location_desc',
     'tariff_idr',
+    'car_tariff_idr',
     'open_time',
     'close_time',
     'typical_full_time',
@@ -26,10 +27,20 @@ class ParkingArea extends Model
     {
         return [
             'tariff_idr' => 'integer',
+            'car_tariff_idr' => 'integer',
             'supports_motor' => 'boolean',
             'supports_car' => 'boolean',
             'capacity_estimate' => 'integer',
         ];
+    }
+
+    public function tariffFor(string $vehicleMode): int
+    {
+        if ($vehicleMode === 'mobil' && $this->car_tariff_idr !== null) {
+            return $this->car_tariff_idr;
+        }
+
+        return $this->tariff_idr;
     }
 
     /**

@@ -32,11 +32,17 @@ class ParkingPageTest extends TestCase
         $pageResponse->assertSee('Info Area Parkir');
         $pageResponse->assertSee('Parkir Sebelah FIK');
         $pageResponse->assertSee('Parkir Anggrek');
+        $pageResponse->assertSee('"car_tariff_idr":15000', false);
         $pageResponse->assertSee('Matriks Perbandingan Jarak');
 
         $carJsonResponse = $this->actingAs($demoUser)->getJson(route('parking.data', ['vehicle' => 'mobil']));
         $carJsonResponse->assertOk();
-        $carJsonResponse->assertJsonCount(3, 'data');
+        $carJsonResponse->assertJsonCount(2, 'data');
+        $carJsonResponse->assertJsonFragment([
+            'name' => 'Parkir Anggrek',
+            'tariff_idr' => 4000,
+            'car_tariff_idr' => 15000,
+        ]);
         $carJsonResponse->assertJsonMissing(['name' => 'Parkir Sebelah FIK']);
     }
 }

@@ -316,7 +316,7 @@
                                     </h2>
                                     @if ($parkingArea)
                                         <span class="px-2.5 py-0.5 rounded-full bg-gold text-ink text-xs font-bold font-mono tabular-nums">
-                                            Rp {{ number_format($parkingArea->tariff_idr, 0, ',', '.') }}
+                                            Rp {{ number_format($parkingArea->tariffFor($vehicleMode), 0, ',', '.') }}
                                         </span>
                                     @endif
                                     @if ($arriveBefore)
@@ -356,7 +356,7 @@
                                         <div class="min-w-0">
                                             <p class="text-sm font-bold text-forest truncate">{{ $altArea->name }}</p>
                                             <p class="text-xs text-ink/75 tabular-nums">
-                                                {{ $alt['walking_minutes'] }} mnt jalan ({{ $alt['distance_meters'] }} m) · Rp {{ number_format($altArea->tariff_idr, 0, ',', '.') }}
+                                                {{ $alt['walking_minutes'] }} mnt jalan ({{ $alt['distance_meters'] }} m) · Rp {{ number_format($altArea->tariffFor($vehicleMode), 0, ',', '.') }}
                                             </p>
                                         </div>
                                         @if ($alt['is_likely_full'])
