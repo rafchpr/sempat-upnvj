@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable([
     'name',
     'location_desc',
+    'image_path',
     'tariff_idr',
     'car_tariff_idr',
     'open_time',
@@ -41,6 +42,15 @@ class ParkingArea extends Model
         }
 
         return $this->tariff_idr;
+    }
+
+    public function imageUrl(): ?string
+    {
+        if (! $this->image_path) {
+            return null;
+        }
+
+        return asset($this->image_path);
     }
 
     /**

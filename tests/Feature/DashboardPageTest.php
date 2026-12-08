@@ -64,7 +64,10 @@ class DashboardPageTest extends TestCase
         $response->assertOk();
         $response->assertSee('Jam Berangkat Ideal');
         $response->assertSee('Saran Parkir Utama');
+        $response->assertSee('Parkir Area Kantin');
+        $response->assertSee('images/parking/kantin.jpg');
         $response->assertSee('Parkir Sebelah FIK');
+        $response->assertSee('images/parking/fik.jpg');
         $response->assertSee('Pemrograman Web');
         $response->assertSee('Opsi Parkir Alternatif');
     }

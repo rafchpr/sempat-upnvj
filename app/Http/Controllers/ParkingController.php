@@ -54,6 +54,7 @@ class ParkingController extends Controller
                 'id' => $area->id,
                 'name' => $area->name,
                 'location_desc' => $area->location_desc,
+                'image_url' => $area->imageUrl(),
                 'tariff_idr' => $area->tariff_idr,
                 'car_tariff_idr' => $area->car_tariff_idr,
                 'open_time' => $area->open_time ? Carbon::parse($area->open_time)->format('H:i') : '-',

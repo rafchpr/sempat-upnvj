@@ -291,11 +291,18 @@
 
                 {{-- SARAN WAKTU PARKIR CARD (FITUR 6) --}}
                 <div class="bg-sand-high border-2 border-forest rounded-xl p-4 md:p-5 flex flex-col gap-4">
-                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-11 h-11 rounded-lg bg-forest text-gold flex items-center justify-center shrink-0">
-                                <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_parking</span>
-                            </span>
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-start gap-3.5">
+                            @if ($parkingArea?->imageUrl())
+                                <img src="{{ $parkingArea->imageUrl() }}"
+                                     alt="{{ $parkingArea->name }}"
+                                     loading="lazy"
+                                     class="w-full sm:w-44 h-40 sm:h-32 rounded-lg object-cover border-2 border-forest/25 bg-cream shrink-0">
+                            @else
+                                <span class="w-11 h-11 rounded-lg bg-forest text-gold flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_parking</span>
+                                </span>
+                            @endif
                             <div class="flex flex-col gap-1.5">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-[11px] font-bold tracking-wider text-terracotta uppercase">Saran Parkir Utama</span>
@@ -353,11 +360,19 @@
                                 @foreach ($alternatives as $alt)
                                     @php $altArea = $alt['parking_area']; @endphp
                                     <div class="bg-cream border border-sand-border rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-3">
-                                        <div class="min-w-0">
-                                            <p class="text-sm font-bold text-forest truncate">{{ $altArea->name }}</p>
-                                            <p class="text-xs text-ink/75 tabular-nums">
-                                                {{ $alt['walking_minutes'] }} mnt jalan ({{ $alt['distance_meters'] }} m) · Rp {{ number_format($altArea->tariffFor($vehicleMode), 0, ',', '.') }}
-                                            </p>
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            @if ($altArea->imageUrl())
+                                                <img src="{{ $altArea->imageUrl() }}"
+                                                     alt="{{ $altArea->name }}"
+                                                     loading="lazy"
+                                                     class="w-12 h-12 rounded-md object-cover border border-sand-border shrink-0">
+                                            @endif
+                                            <div class="min-w-0">
+                                                <p class="text-sm font-bold text-forest truncate">{{ $altArea->name }}</p>
+                                                <p class="text-xs text-ink/75 tabular-nums">
+                                                    {{ $alt['walking_minutes'] }} mnt jalan ({{ $alt['distance_meters'] }} m) · Rp {{ number_format($altArea->tariffFor($vehicleMode), 0, ',', '.') }}
+                                                </p>
+                                            </div>
                                         </div>
                                         @if ($alt['is_likely_full'])
                                             <span class="shrink-0 px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold">Penuh</span>

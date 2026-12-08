@@ -126,6 +126,16 @@
                      :class="(selectedBuildingId !== '' && idx === 0) ? 'border-forest' : 'border-sand-border'">
 
                 <div class="flex flex-col gap-4">
+                    {{-- Parking Spot Image --}}
+                    <template x-if="area.image_url">
+                        <div class="overflow-hidden rounded-xl border-2 border-sand-border bg-cream">
+                            <img :src="area.image_url"
+                                 :alt="area.name"
+                                 loading="lazy"
+                                 class="w-full h-48 object-cover">
+                        </div>
+                    </template>
+
                     {{-- Header Row --}}
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex flex-col gap-1.5">

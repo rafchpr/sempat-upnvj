@@ -18,6 +18,7 @@ class ParkingAreaSeeder extends Seeder
             [
                 'name' => 'Parkir Sebelah FIK',
                 'location_desc' => 'Samping Gedung FIK, dekat pintu akses sisi barat kampus Pondok Labu',
+                'image_path' => 'images/parking/fik.jpg',
                 'tariff_idr' => 2000,
                 'car_tariff_idr' => null,
                 'open_time' => '06:00:00',
@@ -38,6 +39,7 @@ class ParkingAreaSeeder extends Seeder
             [
                 'name' => 'Parkir Area Kantin',
                 'location_desc' => 'Area belakang kantin mahasiswa UPNVJ Pondok Labu',
+                'image_path' => 'images/parking/kantin.jpg',
                 'tariff_idr' => 2000,
                 'car_tariff_idr' => null,
                 'open_time' => '06:00:00',
@@ -58,6 +60,7 @@ class ParkingAreaSeeder extends Seeder
             [
                 'name' => 'Parkir APU',
                 'location_desc' => 'Area parkir gedung APU',
+                'image_path' => 'images/parking/apu.png',
                 'tariff_idr' => 2000,
                 'car_tariff_idr' => null,
                 'open_time' => '06:00:00',
@@ -78,6 +81,7 @@ class ParkingAreaSeeder extends Seeder
             [
                 'name' => 'Parkir Anggrek',
                 'location_desc' => 'Parkiran luar sisi Jalan Anggrek (alternatif saat parkiran dalam penuh)',
+                'image_path' => 'images/parking/anggrek.png',
                 'tariff_idr' => 4000,
                 'car_tariff_idr' => 15000,
                 'open_time' => '06:00:00',
@@ -98,6 +102,7 @@ class ParkingAreaSeeder extends Seeder
             [
                 'name' => 'Parkir Utama / Lapangan',
                 'location_desc' => 'Area parkir kendaraan roda empat & motor dekat gedung Rektorat',
+                'image_path' => 'images/parking/utama.png',
                 'tariff_idr' => 5000,
                 'car_tariff_idr' => null,
                 'open_time' => '06:00:00',
