@@ -30,10 +30,10 @@
             <a href="#area-kampus" class="text-sm font-bold text-ink hover:text-terracotta transition">Area Parkir</a>
         </nav>
 
-        <div class="hidden md:flex items-center gap-3">
-            <a href="{{ route('auth.google.redirect') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 hover:translate-y-0.5 active:translate-y-1 transition-transform text-sm font-bold">
-                <span class="material-symbols-outlined" aria-hidden="true">login</span>
-                <span>Login Google UPNVJ</span>
+       <div class="hidden md:flex items-center gap-3">
+            <a href="{{ route('login.email') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 hover:translate-y-0.5 active:translate-y-1 transition-transform text-sm font-bold">
+                <span>Mulai Sekarang</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
             </a>
         </div>
 
@@ -47,9 +47,9 @@
         <a href="#alur-kerja" class="text-sm font-bold text-ink py-1">Cara Kerja</a>
         <a href="#simulasi" class="text-sm font-bold text-ink py-1">Simulasi Rute</a>
         <a href="#area-kampus" class="text-sm font-bold text-ink py-1">Area Parkir</a>
-        <a href="{{ route('auth.google.redirect') }}" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 text-sm font-bold">
-            <span class="material-symbols-outlined" aria-hidden="true">login</span>
-            <span>Login dengan Google UPNVJ</span>
+        <a href="{{ route('login.email') }}" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 text-sm font-bold">
+            <span>Mulai Sekarang</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
         </a>
     </div>
 </header>
@@ -73,11 +73,9 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
-                <a href="{{ route('auth.google.redirect') }}" class="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 hover:translate-y-0.5 active:translate-y-1 transition-transform text-sm font-bold">
-                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"></path>
-                    </svg>
-                    <span>Login dengan Google UPNVJ</span>
+                <a href="{{ route('login.email') }}" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-terracotta text-white border-2 border-forest border-b-4 hover:translate-y-0.5 active:translate-y-1 transition-transform text-base font-bold">
+                    <span>Mulai Sekarang</span>
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
                 </a>
             </div>
 

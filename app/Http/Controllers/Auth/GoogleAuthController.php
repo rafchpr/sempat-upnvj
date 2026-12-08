@@ -18,6 +18,15 @@ class GoogleAuthController extends Controller
         return view('auth.login');
     }
 
+    public function showEmailLogin()
+    {
+        if (Auth::check()) {
+            return redirect()->route('dashboard');
+        }
+
+        return view('auth.email-login');
+    }
+
     public function redirect()
     {
         return Socialite::driver('google')
@@ -57,6 +66,26 @@ class GoogleAuthController extends Controller
         session()->regenerate();
 
         return redirect()->intended(route('dashboard'));
+    }
+    
+    public function loginWithEmail(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
+        ]);
+
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('dashboard'));
+        }
+
+        return redirect()->route('login.email')
+            ->withErrors([
+                'email' => 'Email atau kata sandi tidak sesuai dengan data akun terdaftar.',
+            ])
+            ->onlyInput('email');
     }
 
     public function logout(Request $request)
