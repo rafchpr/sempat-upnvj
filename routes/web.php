@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,6 +30,7 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
-    Route::get('/traffic', fn () => redirect()->route('dashboard'))->name('traffic.index');
+    Route::get('/traffic', [TrafficController::class, 'index'])->name('traffic.index');
+    Route::get('/traffic/data', [TrafficController::class, 'data'])->name('traffic.data');
     Route::get('/parking', fn () => redirect()->route('dashboard'))->name('parking.index');
 });
