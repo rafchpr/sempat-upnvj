@@ -5,6 +5,7 @@ use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ParkingController;
 use App\Http\Controllers\TrafficController;
+use App\Http\Controllers\TravelProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -30,7 +31,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('schedules', ClassScheduleController::class)
         ->only(['index', 'store', 'update', 'destroy']);
 
-    Route::get('/profile/travel', fn () => redirect()->route('dashboard'))->name('travel-profile.edit');
+    // Fitur 2 (Ridho)
+    Route::get('/profile/travel', [TravelProfileController::class, 'edit'])->name('travel-profile.edit');
+    Route::put('/profile/travel', [TravelProfileController::class, 'update'])->name('travel-profile.update');
     Route::get('/traffic', [TrafficController::class, 'index'])->name('traffic.index');
     Route::get('/traffic/data', [TrafficController::class, 'data'])->name('traffic.data');
     Route::get('/parking', [ParkingController::class, 'index'])->name('parking.index');
