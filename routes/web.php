@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\ClassScheduleController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,7 +22,7 @@ Route::post('/logout', [GoogleAuthController::class, 'logout'])->middleware('aut
 
 // Placeholder Routes sementara (agar link floating navbar tidak error sebelum fitur lain di-merge)
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => view('layouts.app'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Fitur 1 (Ridho)
     Route::resource('schedules', ClassScheduleController::class)
