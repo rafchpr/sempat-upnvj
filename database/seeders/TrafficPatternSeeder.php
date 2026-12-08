@@ -8,25 +8,19 @@ use Illuminate\Database\Seeder;
 
 class TrafficPatternSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Base free-flow travel times (minutes) for motorcycles from each area to UPNVJ Pondok Labu.
-        // Yohanes can replace these estimates with real questionnaire averages later.
         $baseMotorMinutes = [
-            'cinere' => 12,
-            'fatmawati' => 15,
-            'cilandak' => 16,
-            'lebak-bulus' => 18,
-            'ragunan' => 20,
-            'ciputat' => 24,
-            'depok-margonda' => 30,
-            'pamulang' => 34,
+            'cinere' => 18,
+            'fatmawati' => 28,
+            'cilandak' => 20,
+            'lebak-bulus' => 10,
+            'ragunan' => 27,
+            'ciputat' => 26,
+            'depok-margonda' => 42,
+            'pamulang' => 36,
         ];
 
-        // Hourly congestion multiplier across a typical Jakarta commute day (06:00 - 19:00).
         $hourlyMultipliers = [
             6 => 1.15,
             7 => 1.65,
@@ -36,10 +30,10 @@ class TrafficPatternSeeder extends Seeder
             11 => 1.10,
             12 => 1.25,
             13 => 1.20,
-            14 => 1.15,
-            15 => 1.30,
-            16 => 1.55,
-            17 => 1.80,
+            14 => 1.18,
+            15 => 1.32,
+            16 => 1.60,
+            17 => 1.85,
             18 => 1.70,
             19 => 1.35,
         ];
@@ -52,12 +46,14 @@ class TrafficPatternSeeder extends Seeder
             $baseMotor = $baseMotorMinutes[$area->slug] ?? 20;
 
             foreach (['motor' => 1.0, 'mobil' => 1.45] as $mode => $modeFactor) {
-                // 1 = Senin .. 6 = Sabtu
                 for ($day = 1; $day <= 6; $day++) {
                     $dayFactor = match ($day) {
-                        1 => 1.10, // Senin pagi lebih padat
-                        5 => 1.08, // Jumat cenderung lebih padat
-                        6 => 0.80, // Sabtu lebih lancar
+                        1 => 1.15,
+                        2 => 1.12,
+                        3 => 1.00,
+                        4 => 0.95,
+                        5 => 0.88,
+                        6 => 0.82,
                         default => 1.00,
                     };
 
