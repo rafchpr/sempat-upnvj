@@ -26,7 +26,7 @@ Pastikan di laptop kalian udah ada:
 
 Jalankan langkah ini urut dari awal:
 
-1. Clone repo terus masuk ke foldernya:
+1. Buka Command Prompt, Clone repo terus masuk ke foldernya:
    ```bash
    git clone https://github.com/rafchpr/sempat-upnvj.git
    cd sempat-upnvj
