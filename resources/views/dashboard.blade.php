@@ -42,7 +42,7 @@
         <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand border border-sand-border text-forest mb-2">
                 <span class="material-symbols-outlined text-terracotta text-base" aria-hidden="true">explore</span>
-                <span class="text-xs font-bold tracking-wider">Decision Support Kampus Pondok Labu</span>
+                <span class="text-xs font-bold tracking-wider">Kampus Pondok Labu</span>
             </span>
             <h1 class="font-display text-3xl md:text-4xl font-bold text-forest">
                 Dashboard Berangkat

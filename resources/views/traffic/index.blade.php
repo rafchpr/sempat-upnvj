@@ -280,8 +280,8 @@
             },
 
             rowNote(level) {
-                if (level === 'macet') return 'Jam sibuk — disarankan berangkat lebih awal.';
-                if (level === 'padat') return 'Lalu lintas ramai lancar — siapkan margin aman.';
+                if (level === 'macet') return 'Jam sibuk, disarankan berangkat lebih awal.';
+                if (level === 'padat') return 'Lalu lintas ramai lancar, siapkan margin aman.';
                 return 'Kondisi relatif lancar untuk menuju kampus.';
             },
 
